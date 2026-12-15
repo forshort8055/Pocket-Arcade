@@ -16,6 +16,7 @@ function volley(el){
  function scoreUp(){$('#a',el).textContent=sA;$('#b',el).textContent=sB}
  function point(toMe){if(toMe)sA++;else sB++;scoreUp();
   if(sA>=WIN||sB>=WIN){phase='over';
+   if(window.savePocketArcadeScore)window.savePocketArcadeScore('volleyball',sA);
    if(sA>sB){wins++;store.set('volleyWins',wins);$('#wn',el).textContent=wins}
    $('#ovt',el).innerHTML=(sA>sB?'You win '+sA+' to '+sB:'Computer wins '+sB+' to '+sA)+'<small>'+(sA>sB?'Nice rallies.':'Try again, or lower the difficulty.')+'</small>';
    $('#go',el).textContent='Play again';$('#ov',el).hidden=false;return}
