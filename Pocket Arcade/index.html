@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pocket Arcade</title>
+<meta name="claude:search" content="A free browser games website with nine playable games: Chess, Cricket, Volleyball, Carrom, Sudoku, Snake, Memory Match, Tic-Tac-Toe and 2048. Filter by Sports, Board, Puzzle or Arcade, sign in with a player name, and play with mouse, keyboard or touch. Clean modern look with light and dark themes; scores save on the device.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-h">
+  <div class="wrap bar">
+    <a class="logo" href="#"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Pocket Arcade</a>
+    <div class="who" id="who" hidden><span class="avatar" id="av" aria-hidden="true"></span><span id="whoname"></span><a href="#login">Switch player</a></div>
+  </div>
+</header>
+
+<main id="hub">
+  <div class="wrap">
+    <section class="hero">
+      <h1>Classic games, ready in your browser.</h1>
+      <p>Chess, cricket, volleyball, carrom, sudoku and more. Play against the computer or beat your own best score. Nothing to download.</p>
+      <ul class="facts"><li>9 games</li><li>Free to play</li><li>Works on phone and desktop</li></ul>
+    </section>
+    <div class="toolbar">
+      <div class="chips" id="chips" role="group" aria-label="Game categories"></div>
+      <div class="search"><label class="sr" for="q" style="position:absolute;left:-9999px">Search games</label><input id="q" type="search" placeholder="Search games" autocomplete="off"><span id="count"></span></div>
+    </div>
+    <div class="grid" id="cards"></div>
+  </div>
+</main>
+
+<section id="login" hidden>
+  <div class="lw"><div class="lcard">
+    <h2>Who is playing?</h2>
+    <p>Pick a player name so your best scores stay yours.</p>
+    <form id="lf" novalidate>
+      <label for="uname">Player name</label>
+      <input id="uname" type="text" maxlength="20" autocomplete="nickname" placeholder="For example Aarav">
+      <p class="err" id="lerr" role="alert"></p>
+      <button class="btn" type="submit">Start playing</button>
+    </form>
+    <div class="plist" id="plist"></div>
+    <div class="or">or</div>
+    <button class="btn alt" id="guest" type="button">Continue as guest</button>
+    <p class="note">This profile is saved on this device only. There is no password, so anyone using this browser can pick your name.</p>
+  </div></div>
+</section>
+
+<section id="play" hidden>
+  <div class="wrap pw">
+    <a class="back" href="#" id="back">&larr; All games</a>
+    <div class="ph">
+      <div><div class="crumb"><i id="pdot"></i><span id="crumb"></span></div><h2 id="ptitle"></h2></div>
+      <button class="btn alt" id="restart" type="button">New game</button>
+    </div>
+    <div class="stage" id="stage"></div>
+    <p class="how" id="how"></p>
+  </div>
+</section>
+
+<footer class="site-f"><div class="wrap"><span>Pocket Arcade</span><span>Scores and player names are stored on this device only.</span></div></footer>
+
+<script src="core.js"></script>
+<script src="g-classic.js"></script>
+<script src="g-sudoku.js"></script>
+<script src="g-chess.js"></script>
+<script src="g-cricket.js"></script>
+<script src="g-volleyball.js"></script>
+<script src="g-carrom.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
