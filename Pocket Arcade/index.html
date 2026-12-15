@@ -15,7 +15,7 @@
 <header class="site-h">
   <div class="wrap bar">
     <a class="logo" href="#"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Pocket Arcade</a>
-    <div class="who" id="who" hidden><span class="avatar" id="av" aria-hidden="true"></span><span id="whoname"></span><a href="#login">Switch player</a></div>
+    <div class="who" id="who" hidden><span class="avatar" id="av" aria-hidden="true"></span><span id="whoname"></span><button class="btn alt" id="signout" type="button">Sign out</button></div>
   </div>
 </header>
 
@@ -36,18 +36,24 @@
 
 <section id="login" hidden>
   <div class="lw"><div class="lcard">
-    <h2>Who is playing?</h2>
-    <p>Pick a player name so your best scores stay yours.</p>
+    <h2 id="auth-title">Welcome to Pocket Arcade</h2>
+    <p id="auth-description">Create an account or sign in to keep your player profile.</p>
     <form id="lf" novalidate>
-      <label for="uname">Player name</label>
-      <input id="uname" type="text" maxlength="20" autocomplete="nickname" placeholder="For example Aarav">
+      <div id="username-wrap">
+        <label for="uname">Player name</label>
+        <input id="uname" type="text" maxlength="20" autocomplete="nickname" placeholder="For example Aarav">
+      </div>
+      <label for="email">Email</label>
+      <input id="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+      <label for="password">Password</label>
+      <input id="password" type="password" minlength="8" autocomplete="current-password" placeholder="At least 8 characters" required>
       <p class="err" id="lerr" role="alert"></p>
-      <button class="btn" type="submit">Start playing</button>
+      <button class="btn" id="auth-submit" type="submit">Create account</button>
     </form>
-    <div class="plist" id="plist"></div>
+    <button class="btn alt" id="auth-toggle" type="button">Already have an account? Sign in</button>
     <div class="or">or</div>
     <button class="btn alt" id="guest" type="button">Continue as guest</button>
-    <p class="note">This profile is saved on this device only. There is no password, so anyone using this browser can pick your name.</p>
+    <p class="note">Accounts use Supabase Authentication. Guest progress stays on this device.</p>
   </div></div>
 </section>
 
@@ -63,7 +69,7 @@
   </div>
 </section>
 
-<footer class="site-f"><div class="wrap"><span>Pocket Arcade</span><span>Scores and player names are stored on this device only.</span></div></footer>
+<footer class="site-f"><div class="wrap"><span>Pocket Arcade</span><span>Guest scores are stored on this device. Account features are powered by Supabase.</span></div></footer>
   
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js"></script>
