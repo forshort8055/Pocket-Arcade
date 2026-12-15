@@ -25,6 +25,7 @@ function cricket(el){
   else r=Math.abs(xOff)<=26?{out:true,runs:0,txt:'Bowled!'}:{runs:0,txt:'Missed'};
   finish(r,ts)}
  function over(){state='over';
+  if(window.savePocketArcadeScore)window.savePocketArcadeScore('cricket',runs);
   if(runs>best){best=runs;store.set('cricketBest',best);$('#bs',el).textContent=best}
   $('#ovt',el).innerHTML='Innings over: '+runs+'/'+wk+'<small>'+(runs>=best&&runs>0?'That is your best score.':'Your best is '+best+'.')+'</small>';
   $('#go',el).textContent='Play again';$('#ov',el).hidden=false}
