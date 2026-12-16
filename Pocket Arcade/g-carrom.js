@@ -58,6 +58,7 @@ function carrom(el){
   var left=P.length;
   if(score.me>=WINPTS||score.cpu>=WINPTS||left===0){
    phase='over';var w=score.me>score.cpu;
+   if(window.savePocketArcadeScore)window.savePocketArcadeScore('carrom',score.me);
    if(w){wins++;store.set('carromWins',wins);$('#wn',el).textContent=wins}
    $('#ovt',el).innerHTML=(score.me===score.cpu?'Draw':w?'You win':'Computer wins')+' '+score.me+' to '+score.cpu+'<small>'+(w?'Well played.':'Try again.')+'</small>';
    $('#ov',el).hidden=false;return}

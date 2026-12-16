@@ -16,6 +16,7 @@ function snake(el){
   cx.fillStyle=css('--c2');cx.beginPath();cx.arc(food.x*C+C/2,food.y*C+C/2,C/2-3,0,7);cx.fill();
   S.forEach(function(p,i){cx.fillStyle=i===0?css('--ink'):css('--c3');cx.fillRect(p.x*C+1,p.y*C+1,C-2,C-2)})}
  function end(){alive=false;clearTimeout(timer);
+  if(window.savePocketArcadeScore)window.savePocketArcadeScore('snake',score);
   if(score>best){best=score;store.set('snake',best);$('#bs',el).textContent=best}
   $('#ovt',el).innerHTML='Game over<small>Score '+score+'</small>';$('#go',el).textContent='Play again';$('#ov',el).hidden=false}
  function tick(){
@@ -131,7 +132,8 @@ function g2048(el){
   fresh=-1;spawn();render();
   var m=$('#msg',el);m.textContent='';
   if(!won&&g.some(function(r){return r.indexOf(2048)>-1})){won=true;m.textContent='You made 2048. Keep going for a higher score.'}
-  if(stuck()){$('#ovt',el).innerHTML='No moves left<small>Final score '+score+'</small>';$('#ov',el).hidden=false}}
+  if(stuck()){$('#ovt',el).innerHTML='No moves left<small>Final score '+score+'</small>';$('#ov',el).hidden=false;
+   if(window.savePocketArcadeScore)window.savePocketArcadeScore('2048',score)}}
  function reset(){g=[[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]];score=0;won=false;fresh=-1;spawn();spawn();$('#ov',el).hidden=true;$('#msg',el).textContent='Combine matching tiles.';render()}
  function key(e){var d=KEYS[e.key];if(d){e.preventDefault();act(d)}}
  document.addEventListener('keydown',key);
