@@ -57,6 +57,33 @@ a{color:var(--accent)}
 .gmeta .go{color:var(--accent)}
 .empty{grid-column:1/-1;color:var(--muted)}
 
+/* player dashboard */
+.player-dashboard{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:18px;margin:4px 0 28px}
+.player-dashboard[hidden]{display:none}
+.profile-card,.leaderboard-card{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:var(--shadow)}
+.dash-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.dash-heading h2{font-size:1.25rem;margin-top:4px}
+.eyebrow{font-size:.68rem;letter-spacing:.1em;font-weight:800;color:var(--muted)}
+.profile-avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--on-accent);font:700 1.1rem var(--display)}
+.profile-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px}
+.profile-stats div{display:grid;gap:4px}
+.profile-stats strong{font:700 1.35rem/1.2 var(--display);font-variant-numeric:tabular-nums}
+.profile-stats span,.board-note{font-size:.78rem;color:var(--muted)}
+.board-note{margin:7px 0 12px}
+.refresh-board{padding:7px 12px;font-size:.82rem}
+.leaderboard-wrap{overflow-x:auto}
+.leaderboard{width:100%;border-collapse:collapse;font-size:.86rem}
+.leaderboard th,.leaderboard td{text-align:left;padding:9px 7px;border-bottom:1px solid var(--line)}
+.leaderboard th{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.leaderboard th:last-child,.leaderboard td:last-child{text-align:right}
+.leaderboard tbody tr:last-child td{border-bottom:0}
+.leaderboard .rank-cell{font-weight:700;white-space:nowrap}
+.leaderboard .points-cell{font-weight:700;font-variant-numeric:tabular-nums}
+.leaderboard tr.is-you{background:color-mix(in srgb,var(--accent) 9%,var(--surface))}
+.empty-board{color:var(--muted);text-align:center!important}
+@media(max-width:760px){.player-dashboard{grid-template-columns:1fr}.profile-card,.leaderboard-card{padding:16px}}
+@media(max-width:390px){.profile-stats{gap:6px}.profile-stats strong{font-size:1.15rem}.profile-stats span{font-size:.7rem}}
+
 /* login */
 .lw{max-width:440px;margin:0 auto;padding:56px 20px 72px;width:100%}
 .lcard{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:28px;display:grid;gap:14px}
