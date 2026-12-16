@@ -26,6 +26,22 @@
       <p>Chess, cricket, volleyball, carrom, sudoku and more. Play against the computer or beat your own best score. Nothing to download.</p>
       <ul class="facts"><li>9 games</li><li>Free to play</li><li>Works on phone and desktop</li></ul>
     </section>
+    <section class="player-dashboard" id="player-dashboard" hidden aria-label="Player dashboard">
+      <div class="profile-card">
+        <div class="dash-heading"><div><span class="eyebrow">YOUR PLAYER CARD</span><h2 id="profile-name">Player</h2></div><span class="profile-avatar" id="profile-avatar">P</span></div>
+        <div class="profile-stats">
+          <div><strong id="profile-games">0</strong><span>Games played</span></div>
+          <div><strong id="profile-points">0</strong><span>Total best points</span></div>
+          <div><strong id="profile-best">0</strong><span>Top single score</span></div>
+        </div>
+      </div>
+      <div class="leaderboard-card">
+        <div class="dash-heading"><div><span class="eyebrow">COMMUNITY</span><h2>Top players</h2></div><button class="btn alt refresh-board" id="refresh-board" type="button">Refresh</button></div>
+        <p class="board-note">Ranked by the sum of each player's best score in every game.</p>
+        <div class="leaderboard-wrap"><table class="leaderboard"><thead><tr><th>Rank</th><th>Player</th><th>Best points</th></tr></thead><tbody id="leaderboard-rows"><tr><td colspan="3">Loading leaderboard…</td></tr></tbody></table></div>
+        <p class="board-note" id="board-status" aria-live="polite"></p>
+      </div>
+    </section>
     <div class="toolbar">
       <div class="chips" id="chips" role="group" aria-label="Game categories"></div>
       <div class="search"><label class="sr" for="q" style="position:absolute;left:-9999px">Search games</label><input id="q" type="search" placeholder="Search games" autocomplete="off"><span id="count"></span></div>
